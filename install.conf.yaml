@@ -90,9 +90,18 @@
 # Runs after `link` so ~/.Brewfile exists for `--global`.
 # DESTRUCTIVE: `cleanup --force` removes brew packages/casks/taps absent from the
 # Brewfile. No-op (clean exit) when Homebrew is not installed.
+# mas 7 cannot tell whether the App Store is signed in, so App Store apps that
+# are not installed yet are skipped unless MAS_INSTALL=1 (on a signed-in Mac:
+# `MAS_INSTALL=1 ./install`). Skipped entries stay declared, so cleanup keeps them.
 - shell:
   - command: |
       command -v brew >/dev/null 2>&1 || { echo "Homebrew not installed; skipping Brewfile sync"; exit 0; }
+      if [ "${MAS_INSTALL:-0}" != 1 ]; then
+        have="$(mas list 2>/dev/null | awk '{print $1}')"
+        skip="$(sed -nE 's/^mas .*id: *([0-9]+).*/\1/p' Brewfile | grep -vxF -e "$have" -e '' | tr '\n' ' ')"
+        [ -n "$skip" ] && echo "Skipping App Store apps not installed yet (set MAS_INSTALL=1 to install): $skip"
+        export HOMEBREW_BUNDLE_MAS_SKIP="$skip"
+      fi
       brew bundle install --global
       brew bundle cleanup --global --force
     description: Syncing Homebrew packages from Brewfile
