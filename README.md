@@ -171,15 +171,19 @@ Each package has exactly one home. `./install` converges every layer.
 | npm globals | `packages/npm-global.txt` | mise's node | install if missing |
 | pip `--user` packages | `packages/pip-user.txt` | mise's python, scripts in `~/.local/bin` | install if missing |
 | bun globals | `packages/bun-global.txt` | `~/.bun` (LaunchAgents call `~/.bun/bin/*`) | install if missing, only when bun exists |
+| Self-updating vendor CLIs | `packages/native.txt` | vendor default, mostly `~/.local/bin` | install if missing; each tool updates itself |
 
 Homebrew's own `node` and `python@3.14` exist only as formula dependencies;
 an interactive shell puts mise's runtimes ahead of them on `PATH`.
 
-Installed by hand (vendor installers, no Brewfile entry):
+A tool in `packages/native.txt` must not also be in the `Brewfile`: two
+installs drift apart and `PATH` order decides which one runs. Use a native
+installer only when the vendor recommends it or Homebrew lags; otherwise
+declare the tool in the `Brewfile`.
+
+Installed by hand (no declaration):
 
 - bun — `curl -fsSL https://bun.sh/install | bash`
-- Claude Code CLI (`~/.local/bin/claude`) — `curl -fsSL https://claude.ai/install.sh | bash`
-- Notion CLI `ntn` (`~/.local/bin/ntn`) — self-updates with `ntn update`
 - Aside CLI (`~/.local/bin/aside`) — linked by the Aside app
 - AdGuard Mini — no cask; download from adguard.com
 - Playwright browsers — `playwright install` after the pip packages

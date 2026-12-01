@@ -1,0 +1,9 @@
+# Self-updating CLIs installed by their vendor's installer, outside Homebrew
+# and mise. Each line: <path under $HOME> <installer command>. ./install runs
+# the installer only when the path is not an executable; the tool updates
+# itself after that, and ./install never upgrades or removes it.
+# A tool listed here must not also be in the Brewfile (one home per package).
+.local/bin/claude      curl -fsSL https://claude.ai/install.sh | bash
+.local/bin/omp         curl -fsSL https://omp.sh/install | sh
+.local/bin/herdr-core  curl -fsSL https://releases.herdr.dev/core/install.sh | sh
+.local/bin/ntn         curl -fsSL https://ntn.dev | NTN_INSTALL_DIR="$HOME/.local/bin" bash

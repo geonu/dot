@@ -10,12 +10,13 @@
 # Homebrew only loads third-party tap items that are trusted. Trust is declared
 # per item (`trusted: true`), not per tap, and `brew bundle cleanup --force`
 # resets the trust store to exactly these declarations.
-tap "can1357/tap"
 tap "gyorgysh/keepresso"
 tap "steipete/tap"
 tap "supabase/tap"
 
 # --- CLI tools --------------------------------------------------------------
+# Self-updating vendor CLIs (claude, omp, herdr-core, ntn) live in
+# packages/native.txt, not here.
 brew "actionlint"          # GitHub Actions workflow linter
 brew "antidote"            # zsh plugin manager (replaces zplug)
 brew "bat"                 # modern `cat` with syntax highlighting
@@ -36,7 +37,6 @@ brew "libpq"               # PostgreSQL client libraries (psql)
 brew "mas"                 # Mac App Store CLI (backs the `mas` entries below)
 brew "mise"                # polyglot runtime manager (replaces nvm/pyenv/jenv)
 brew "neovim"              # editor
-brew "can1357/tap/omp", trusted: true # oh-my-pi coding agent (config in omp/)
 brew "pnpm"                # Node package manager
 brew "postgresql@16"       # local PostgreSQL 16 server (data: $(brew --prefix)/var/postgresql@16)
 brew "railway"             # Railway CLI
@@ -48,7 +48,9 @@ brew "supabase/tap/supabase", trusted: true # Supabase CLI (replaces supabase MC
 # Setup: sudo brew services start tailscale; sudo tailscale up; sudo tailscale set --ssh
 # Tailnet policy must allow both network access to port 22 and Tailscale SSH.
 brew "tailscale"           # mesh VPN (root service; do not use restart_service here)
+brew "temporal"            # Temporal CLI (`temporal server start-dev`)
 brew "tmux"                # terminal multiplexer
+brew "uv"                  # Python package/tool manager (`uv tool`: hindsight-api)
 brew "vercel"              # Vercel CLI (replaces vercel MCP)
 brew "yq"                  # YAML processor
 brew "zoxide"              # modern `cd` with directory jumping
@@ -71,7 +73,7 @@ cask "1password-cli"      # `op`: renders static secrets into ~/credentials (see
 cask "aside"               # Aside browser (also links ~/.local/bin/aside)
 cask "charles"             # HTTP(S) debugging proxy
 cask "chatgpt"           # OpenAI ChatGPT desktop app
-cask "claude"              # Claude desktop app (Claude Code CLI: see README)
+cask "claude"              # Claude desktop app (Claude Code CLI: packages/native.txt)
 cask "codex"
 cask "steipete/tap/codexbar", trusted: true
 cask "gcloud-cli"
@@ -96,5 +98,9 @@ cask "visual-studio-code"
 # --- Mac App Store (needs an App Store sign-in; IDs from `mas list`) ---------
 mas "1Password for Safari", id: 1569813296
 mas "Day One", id: 1055511498
+mas "GarageBand", id: 682658836
+mas "iMovie", id: 408981434
+mas "Keynote", id: 361285480
 mas "Numbers", id: 361304891
+mas "Pages", id: 361309726
 mas "Xcode", id: 497799835

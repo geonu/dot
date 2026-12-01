@@ -19,7 +19,7 @@ dot/
 ├── claude/             # ~/.claude: CLAUDE.md (@~/agents.md), settings.json, skills/
 ├── bin/                # tmux status helpers, OMP pane save/restore, terminal-font, claw-id, credentials-init, git-worktree-new, agent-handoff-audit
 ├── tests/              # zsh/bash regression tests for OMP wrappers, battery indicator, git-worktree-new
-├── packages/           # npm / pip --user / bun global lists
+├── packages/           # npm / pip --user / bun global lists, native.txt (vendor installers)
 ├── docs/superpowers/   # historical plan/spec for a past change
 └── dotbot/             # submodule; never edit
 ```

@@ -136,6 +136,20 @@
     stdout: true
     stderr: true
 
+# Self-updating vendor CLIs (packages/native.txt): run each installer only when
+# its binary is missing. The tools update themselves; nothing here upgrades or
+# removes them. Runs before the Herdr machine sync, which needs herdr-core.
+- shell:
+  - command: |
+      grep -vE '^[[:space:]]*(#|$)' packages/native.txt | while read -r path cmd; do
+        [ -x "$HOME/$path" ] && continue
+        echo "Installing ~/$path"
+        bash -c "$cmd" </dev/null || echo "Install failed for ~/$path; run: $cmd"
+      done
+    description: Installing self-updating vendor CLIs
+    stdout: true
+    stderr: true
+
 # Bootstrap tmux plugins: clone TPM if missing, then install/update the plugins
 # declared in tmux.conf (resurrect, continuum, yank, sensible). Without this a
 # fresh machine has no plugins and @continuum-restore silently does nothing.
