@@ -39,7 +39,7 @@ providers = {
         {"id": "gpt-6.2-astra", "thinking": {"efforts": ["low", "medium", "high", "xhigh", "max"]}},
     ],
     "anthropic": [
-        {"id": "claude-haiku-4-5", "thinking": {"efforts": ["minimal", "off"]}},
+        {"id": "claude-haiku-5-5", "thinking": {"efforts": ["low", "medium", "high", "xhigh", "max"]}},
         {"id": "claude-opus-5-5", "thinking": {"efforts": ["low", "medium", "high", "xhigh", "max"]}},
         {"id": "claude-sonnet-5", "thinking": {"efforts": ["medium", "high"]}},
         {"id": "claude-sonnet-5-5", "thinking": {"efforts": ["low", "medium", "high", "xhigh", "max"]}},
@@ -61,4 +61,4 @@ PY
 
 bash "$work/bin/omp-profile-check.sh" "$work"
 
-print -- "ok: active config matches claude-gpt default profile"
+print -- "ok: active config matches claude default profile"

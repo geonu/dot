@@ -31,7 +31,7 @@ role_keys = ["default", "smol", "slow", "vision", "plan", "commit", "task"]
 profile_names = ["gpt", "grok", "claude", "claude-gpt", "gpt-claude", "grok-gpt"]
 profile_choices = ["gpt", "grok", "claude", "claude-gpt", "gpt-claude", "grok-gpt", "config"]
 known_choices = set(profile_choices)
-default_profile = "claude-gpt"
+default_profile = "claude"
 active_profile = sys.argv[5] or default_profile
 agent_override_keys = ["reviewer", "sonic"]
 

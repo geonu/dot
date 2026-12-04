@@ -18,9 +18,9 @@ This document records the models currently selected by OMP profiles and the publ
 | OpenAI Codex | GPT-5.6 Luna (superseded baseline; unrouted) | text/image, 1,000,000 context (872,000 usable via `maxContextWindow`), 128,000 output, low–max effort | — |
 | OpenAI Codex | GPT-5.6 Terra (superseded baseline; unrouted) | text/image, 1,000,000 context (872,000 usable via `maxContextWindow`), 128,000 output, low–max effort | — |
 | OpenAI Codex | GPT-5.6 Sol (unrouted) | text/image, 1,000,000 context (872,000 usable via `maxContextWindow`), 128,000 output, low–max effort | — (its only role, `designer`, was removed upstream in OMP 18.1.5, 2026-09-03) |
-| Anthropic | Claude Opus 5.5 | text/image, 1,000,000 context, 128,000 output, low–max effort | base/`claude-gpt` `default:high`; `claude` `default:medium`, `slow:high`, `vision:medium`, `plan:xhigh`; native retry tails in both |
+| Anthropic | Claude Opus 5.5 | text/image, 1,000,000 context, 128,000 output, low–max effort | base/`claude` `default:high`, `slow:high`, `vision:medium`, `plan:xhigh`; `claude-gpt` `default:high`; native retry tails in both |
 | Anthropic | Claude Sonnet 5.5 | text/image, 1,000,000 context, 128,000 output, low–max effort | `claude` `task:medium`; `gpt-claude` `task:medium`, `slow:xhigh` |
-| Anthropic | Claude Haiku 4.5 | text/image, 200,000 context, 64,000 output, minimal–xhigh effort | `claude` `smol`, `commit` only |
+| Anthropic | Claude Haiku 5.5 | text/image, 1,000,000 context, 128,000 output, low–max effort; $0.10/$0.50 input/output per 1M (Haiku 4.5: $1/$5) per the cached OMP registry | base/`claude` `smol:low`, `commit:low` only |
 | xAI | Grok 4.7 | text/image, 500,000 context, 500,000 output, minimal–xhigh effort | `grok` all roles; `grok-gpt` `default:medium` |
 
 ## Historical public benchmark evidence
@@ -65,9 +65,9 @@ The earlier GPT-6 Astra allocation used the matched-effort Artificial Analysis I
 
 ## Routing policy
 
-- Base/`claude-gpt` uses Opus 5.5 `default:high`, GPT-6.1 Terra `task:high`, GPT-6.2 Astra `slow:high`/`vision:high`/`plan:xhigh`, and GPT-6 Luna for `smol`/`commit`. Native plan and slow retries use Opus 5.5 `high`; task retries use Luna `medium`, then Opus 5.5 `high`.
+- `claude-gpt` uses Opus 5.5 `default:high`, GPT-6.1 Terra `task:high`, GPT-6.2 Astra `slow:high`/`vision:high`/`plan:xhigh`, and GPT-6 Luna for `smol`/`commit`. Native plan and slow retries use Opus 5.5 `high`; task retries use Luna `medium`, then Opus 5.5 `high`.
 - `gpt` keeps GPT-6.2 Sol for `default` and native plan/slow retries without an effort suffix (global auto), with Luna `medium` for task retries. `gpt` and `grok-gpt` both use GPT-6.2 Sol `task:medium` and the same GPT-6.2 Astra slow/vision/plan roles as `claude-gpt`. These choices do not imply GPT-6.2 is faster or more capable than a predecessor. The `designer` role was removed upstream in OMP 18.1.5 (2026-09-03), so no profile routes it.
-- `claude` uses Opus 5.5 for `default:medium`, `slow:high`, `vision:medium`, and `plan:xhigh`, Sonnet 5.5 for `task:medium`, and Haiku 4.5 for `smol`/`commit`. The plan retry tail stays empty; slow retries use GPT-6.2 Astra `xhigh`, and task retries use Luna `medium`, then Opus 5.5 `medium`.
+- Base/`claude` uses Opus 5.5 for `default:high`, `slow:high`, `vision:medium`, and `plan:xhigh`, Sonnet 5.5 for `task:medium`, and Haiku 5.5 `low` for `smol`/`commit` (one tenth of Haiku 4.5's per-token price). The plan retry tail stays empty; slow retries use GPT-6.2 Astra `xhigh`, and task retries use Luna `medium`, then Opus 5.5 `high`.
 - `gpt-claude`는 GPT-6.1 Sol을 오케스트레이터로, Sonnet 5.5를 `task`/`slow` 워커로 둔다. 주간 허용량을 고려한 프로필 선택이며 Opus 대비 벤치마크 우위를 뜻하지 않는다. `vision`/`plan`은 GPT-6.2 Astra, `reviewer`는 GPT-6.2 Astra `high`, `sonic`은 GPT-6.1 Sol `low`로 override한다. 공개 가격 기준 `default` GPT-6.1 Sol은 $2/$10, `task` Sonnet 5.5는 $2/$10이다. 앞서 제시한 Opus 5.5 비교 점수와 가격은 그대로다.
 - Keep Grok 4.7 as the `grok` and `grok-gpt` default at the identical price to superseded Grok 4.6. Grok 4.20 variants are prohibited and must not be selected by current profiles.
 - Do not route `anthropic/claude-mythos-5`: it is registry-visible but Anthropic trusted-access-only for cyber/bio.

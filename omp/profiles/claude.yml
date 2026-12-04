@@ -1,13 +1,13 @@
 # Claude-primary OMP model profile.
 # Keep normal traffic on Anthropic; approved recovery may use Astra or Luna.
-# Opus 5.5 owns default/slow/vision/plan; Sonnet 5.5 handles task, and Haiku 4.5 handles utilities.
+# Opus 5.5 owns default/slow/vision/plan; Sonnet 5.5 handles task, and Haiku 5.5 handles utilities.
 modelRoles:
-  default: anthropic/claude-opus-5-5:medium
-  smol: anthropic/claude-haiku-4-5:minimal
+  default: anthropic/claude-opus-5-5:high
+  smol: anthropic/claude-haiku-5-5:low
   slow: anthropic/claude-opus-5-5:high
   vision: anthropic/claude-opus-5-5:medium
   plan: anthropic/claude-opus-5-5:xhigh
-  commit: anthropic/claude-haiku-4-5:off
+  commit: anthropic/claude-haiku-5-5:low
   task: anthropic/claude-sonnet-5-5:medium
 # Concrete retry tails follow this profile's default; omit models already used by the primary.
 retry:
@@ -17,7 +17,7 @@ retry:
       - openai-codex/gpt-6.2-astra:xhigh
     task:
       - openai-codex/gpt-6-luna:medium
-      - anthropic/claude-opus-5-5:medium
+      - anthropic/claude-opus-5-5:high
 # Neutral pins: omp/config.yml overrides deep-merge into every overlay; keep bundled reviewer/sonic defaults.
 task:
   perCallModel: "on"

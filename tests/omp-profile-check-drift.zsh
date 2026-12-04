@@ -124,25 +124,25 @@ with tempfile.TemporaryDirectory(prefix="omp-profile-check-drift.") as directory
     replace(claude, '    sonic: "@smol"\n', "")
     check("task.agentModelOverrides keys must be")
 
-    # The implicit claude-gpt check is independent of explicit profile selection.
+    # The implicit claude check is independent of explicit profile selection.
     reset()
     replace(gpt, "  default: fixture/large:medium", "  default: fixture/large:high")
     check()
     check("omp/config.yml must match omp/profiles/gpt.yml", OMP_ACTIVE_PROFILE="gpt")
     reset()
-    replace(claude_gpt, "  default: fixture/large:medium", "  default: fixture/large:high")
-    check("omp/config.yml must match omp/profiles/claude-gpt.yml")
+    replace(claude, "  default: fixture/large:medium", "  default: fixture/large:high")
+    check("omp/config.yml must match omp/profiles/claude.yml")
     check(OMP_ACTIVE_PROFILE="gpt")
     check(OMP_ACTIVE_PROFILE="config")
     reset()
     replace(base, '    sonic: "@smol"', '    sonic: "@slow"')
-    check("task.agentModelOverrides must match omp/profiles/claude-gpt.yml")
+    check("task.agentModelOverrides must match omp/profiles/claude.yml")
     reset()
     check("unknown OMP_ACTIVE_PROFILE", OMP_ACTIVE_PROFILE="not-a-profile")
 
     # Cache evidence never proves the provider or exact model is currently registered.
     reset()
-    replace(claude, "  default: fixture/large:medium", "  default: absent-provider/cached:high")
+    replace(claude_gpt, "  default: fixture/large:medium", "  default: absent-provider/cached:high")
     check()
     snapshot.write_text(json.dumps({"models": [m for m in catalog if m["provider"] == "fixture"]}))
     check("provider absent-provider is absent from the available registry snapshot", OMP_AVAILABLE_MODELS_JSON=str(snapshot))

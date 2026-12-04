@@ -100,8 +100,8 @@ if [[ "$respawn_launch" != *"OMP_RESUME_SESSION_ID=$new_uuid"* ]]; then
   exit 1
 fi
 
-if [[ "$respawn_launch" != *"ompr claude-gpt;"* ]]; then
-  print -u2 "expected respawn to use the default claude-gpt profile"
+if [[ "$respawn_launch" != *"ompr claude;"* ]]; then
+  print -u2 "expected respawn to use the default claude profile"
   print -u2 "actual launch: $respawn_launch"
   exit 1
 fi
