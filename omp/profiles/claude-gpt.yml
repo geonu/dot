@@ -1,8 +1,8 @@
 # Claude-GPT OMP model profile.
 # Claude owns the default role; GPT owns the remaining roles.
-# Opus 5.5 owns default long-running orchestration at high; Astra owns slow/vision/plan, GPT-6.1 Terra executes tasks at high, and GPT-6 Luna keeps utilities lightweight.
+# Opus 5.6 owns default long-running orchestration at high; Astra owns slow/vision/plan, GPT-6.1 Terra executes tasks at high, and GPT-6 Luna keeps utilities lightweight.
 modelRoles:
-  default: anthropic/claude-opus-5-5:high
+  default: anthropic/claude-opus-5-6:high
   smol: openai-codex/gpt-6-luna:low
   slow: openai-codex/gpt-6.2-astra:high
   vision: openai-codex/gpt-6.2-astra:high
@@ -13,12 +13,12 @@ modelRoles:
 retry:
   fallbackChains:
     plan:
-      - anthropic/claude-opus-5-5:high
+      - anthropic/claude-opus-5-6:high
     slow:
-      - anthropic/claude-opus-5-5:high
+      - anthropic/claude-opus-5-6:high
     task:
       - openai-codex/gpt-6-luna:medium
-      - anthropic/claude-opus-5-5:high
+      - anthropic/claude-opus-5-6:high
 # Neutral pins: omp/config.yml overrides deep-merge into every overlay; keep bundled reviewer/sonic defaults.
 task:
   perCallModel: "on"

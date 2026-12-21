@@ -3,13 +3,13 @@ theme:
   dark: titanium
 setupVersion: 3
 modelRoles:
-  default: anthropic/claude-opus-5-5:high
+  default: anthropic/claude-opus-5-6:high
   smol: anthropic/claude-haiku-5-5:low
-  slow: anthropic/claude-opus-5-5:high
-  vision: anthropic/claude-opus-5-5:medium
-  plan: anthropic/claude-opus-5-5:xhigh
+  slow: anthropic/claude-opus-5-6:high
+  vision: anthropic/claude-opus-5-6:medium
+  plan: anthropic/claude-opus-5-6:xhigh
   commit: anthropic/claude-haiku-5-5:low
-  task: anthropic/claude-sonnet-5-5:medium
+  task: anthropic/claude-sonnet-5-6:medium
 retry:
   modelFallback: true
   fallbackChains:
@@ -18,7 +18,7 @@ retry:
       - openai-codex/gpt-6.2-astra:xhigh
     task:
       - openai-codex/gpt-6-luna:medium
-      - anthropic/claude-opus-5-5:high
+      - anthropic/claude-opus-5-6:high
 memory:
   backend: local
 defaultThinkingLevel: auto

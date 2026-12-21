@@ -40,9 +40,9 @@ providers = {
     ],
     "anthropic": [
         {"id": "claude-haiku-5-5", "thinking": {"efforts": ["low", "medium", "high", "xhigh", "max"]}},
-        {"id": "claude-opus-5-5", "thinking": {"efforts": ["low", "medium", "high", "xhigh", "max"]}},
+        {"id": "claude-opus-5-6", "thinking": {"efforts": ["low", "medium", "high", "xhigh", "max"]}},
         {"id": "claude-sonnet-5", "thinking": {"efforts": ["medium", "high"]}},
-        {"id": "claude-sonnet-5-5", "thinking": {"efforts": ["low", "medium", "high", "xhigh", "max"]}},
+        {"id": "claude-sonnet-5-6", "thinking": {"efforts": ["low", "medium", "high", "xhigh", "max"]}},
     ],
     "xai-oauth": [
         {"id": "grok-4.7", "thinking": {"efforts": ["minimal", "low", "medium", "high", "xhigh"]}},

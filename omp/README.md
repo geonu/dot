@@ -8,9 +8,9 @@ metadata, not proof of current availability or request success. Run
 
 - **GPT only**: GPT-6 Luna utilities, GPT-6.2 Sol default (global auto effort) and task (medium), and GPT-6.2 Astra slow/vision/plan; Codex only.
 - **Grok only**: Grok 4.7 단독. 장기 컨텍스트·비전·고추론을 한 모델이 처리.
-- **Claude only (기본값)**: Opus 5.5가 `default`/`slow`/`plan`/`vision`을 맡는다. `task`는 Sonnet 5.5, `smol`/`commit`은 Haiku 5.5를 쓴다.
-- **claude-gpt**: Opus 5.5가 `default:high`로 작업을 조율한다. GPT-6.2 Astra는 `slow`/`vision`/`plan`, GPT-6.1 Terra는 `task:high`, GPT-6 Luna는 `smol`/`commit`을 맡는다.
-- **gpt-claude (opt-in)**: GPT-6.1 Sol `default:high`, GPT-6.2 Astra vision/plan/reviewer, Sonnet 5.5 task/slow, GPT-6 Luna utilities, and GPT-6.1 Sol `sonic:low`; separate provider quota pools.
+- **Claude only (기본값)**: Opus 5.6가 `default`/`slow`/`plan`/`vision`을 맡는다. `task`는 Sonnet 5.6, `smol`/`commit`은 Haiku 5.5를 쓴다.
+- **claude-gpt**: Opus 5.6가 `default:high`로 작업을 조율한다. GPT-6.2 Astra는 `slow`/`vision`/`plan`, GPT-6.1 Terra는 `task:high`, GPT-6 Luna는 `smol`/`commit`을 맡는다.
+- **gpt-claude (opt-in)**: GPT-6.1 Sol `default:high`, GPT-6.2 Astra vision/plan/reviewer, Sonnet 5.6 task/slow, GPT-6 Luna utilities, and GPT-6.1 Sol `sonic:low`; separate provider quota pools.
 - **grok-gpt**: Grok 4.7이 장기 컨텍스트를, GPT-6.2 Astra가 `slow`/`vision`/`plan`을, GPT-6.2 Sol이 `task:medium`을, GPT-6 Luna가 유틸리티 역할을 맡음.
 
 
@@ -29,9 +29,9 @@ its explicit Astra/Sol overrides only when selected.
 |---------|------|------|
 | `gpt` | `omp/profiles/gpt.yml` | GPT-6 Luna + GPT-6.2 Sol `default` (global auto) + GPT-6.2 Sol `task:medium` + GPT-6.2 Astra `slow`/`vision`/`plan` Codex-only 구성 |
 | `grok` | `omp/profiles/grok.yml` | Grok 4.7 단독 구성 |
-| `claude` | `omp/profiles/claude.yml` | 기본 프로필: Opus 5.5 `default`/`slow`/`plan`/`vision` + Sonnet 5.5 `task` + Haiku 5.5 `smol`/`commit` |
-| `claude-gpt` | `omp/profiles/claude-gpt.yml` | Opus 5.5 `default:high` + GPT-6.2 Astra `slow`/`vision`/`plan` + GPT-6.1 Terra `task:high` + GPT-6 Luna `smol`/`commit` |
-| `gpt-claude` | `omp/profiles/gpt-claude.yml` | Opt-in GPT-6.1 Sol `default:high` + GPT-6.2 Astra vision/plan/reviewer + Sonnet 5.5 task/slow + Luna utilities + Sol sonic |
+| `claude` | `omp/profiles/claude.yml` | 기본 프로필: Opus 5.6 `default`/`slow`/`plan`/`vision` + Sonnet 5.6 `task` + Haiku 5.5 `smol`/`commit` |
+| `claude-gpt` | `omp/profiles/claude-gpt.yml` | Opus 5.6 `default:high` + GPT-6.2 Astra `slow`/`vision`/`plan` + GPT-6.1 Terra `task:high` + GPT-6 Luna `smol`/`commit` |
+| `gpt-claude` | `omp/profiles/gpt-claude.yml` | Opt-in GPT-6.1 Sol `default:high` + GPT-6.2 Astra vision/plan/reviewer + Sonnet 5.6 task/slow + Luna utilities + Sol sonic |
 | `grok-gpt` | `omp/profiles/grok-gpt.yml` | Grok 4.7 + GPT-6.2 Astra `slow`/`vision`/`plan` + GPT-6.2 Sol `task:medium` + GPT-6 Luna utility |
 | `config` | 없음 | override 없이 현재 `config.yml` 그대로 resume |
 
@@ -76,18 +76,18 @@ not permission to rewrite them or substitute providers.
 
 ## Claude only
 
-Opus 5.5는 `default:high`/`slow:high`/`plan:xhigh`와 `vision:medium`을 맡는다.
-`task:medium`은 Sonnet 5.5, `smol`/`commit`은 Haiku 5.5 `low`를 쓴다.
-Opus 5.5와 Sonnet 5.5는 1M context·128K output을 지원한다.
+Opus 5.6는 `default:high`/`slow:high`/`plan:xhigh`와 `vision:medium`을 맡는다.
+`task:medium`은 Sonnet 5.6, `smol`/`commit`은 Haiku 5.5 `low`를 쓴다.
+Opus 5.6와 Sonnet 5.6는 1M context·128K output을 지원한다.
 네이티브 재시도에서 `plan`은 대체 모델이 없고, `slow`는 GPT-6.2 Astra `xhigh`로,
-`task`는 GPT-6 Luna `medium`, Opus 5.5 `high` 순으로 넘어간다.
+`task`는 GPT-6 Luna `medium`, Opus 5.6 `high` 순으로 넘어간다.
 
 ## 현재 프로필 정책
 
-The base matches `claude`: Opus 5.5 `high` for default and slow,
-`medium` for vision, and `xhigh` for plan; Sonnet 5.5 `medium` for task; and
+The base matches `claude`: Opus 5.6 `high` for default and slow,
+`medium` for vision, and `xhigh` for plan; Sonnet 5.6 `medium` for task; and
 Haiku 5.5 `low` for smol/commit. Native chat retries have no plan tail; slow
-retries use GPT-6.2 Astra `xhigh`; task retries use Luna `medium`, then Opus 5.5
+retries use GPT-6.2 Astra `xhigh`; task retries use Luna `medium`, then Opus 5.6
 `high`. Retry budgets and limits are unchanged. The other named profiles
 remain explicit opt-ins.
 
@@ -147,7 +147,7 @@ until restarted. Applying the config does not require `./install`.
 
 1. `smol`/`commit`은 경량 effort, `default`/`task`는 실행 균형, `slow`/`plan`/`vision`은 고추론으로 분리한다. `designer` 역할은 OMP 18.1.5(2026-09-03)에서 제거되어 프로필에 두지 않는다. single-model 프로필은 같은 모델에 effort 티어만 나눈다.
 2. GPT profile은 GPT-6 Luna 유틸리티, GPT-6.2 Sol `default`(global auto), GPT-6.2 Sol `task:medium`, GPT-6.2 Astra `slow`/`vision`/`plan`으로 역할을 나눈다. Grok-only는 Grok 4.7 한 모델에 effort 티어만 적용한다.
-3. `xhigh`는 GPT-6.2 Astra, Opus 5.5, Sonnet 5.5처럼 registry가 해당 effort를 지원하는 모델에만 배정한다. 주로 `plan`에 쓰며, `gpt-claude`의 Sonnet 5.5 `slow`도 `xhigh`를 쓴다.
+3. `xhigh`는 GPT-6.2 Astra, Opus 5.6, Sonnet 5.6처럼 registry가 해당 effort를 지원하는 모델에만 배정한다. 주로 `plan`에 쓰며, `gpt-claude`의 Sonnet 5.6 `slow`도 `xhigh`를 쓴다.
 4. registry 갱신 뒤에는 `bin/omp-profile-check.sh`를 실행하고, 모든 기존 provider selector가 현재 metadata에 존재하는지 확인한다.
 
 ## 오케스트레이션 정책 (APPEND_SYSTEM)
