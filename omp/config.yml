@@ -23,8 +23,18 @@ memory:
   backend: local
 defaultThinkingLevel: auto
 display:
-  showTokenUsage: true
   shimmer: disabled
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
 showHardwareCursor: true
 task:
   perCallModel: "on"
@@ -43,3 +53,5 @@ worktree:
   clone: false
 update:
   auto: true
+claudeResets:
+  autoRedeemWeekly: "yes"
